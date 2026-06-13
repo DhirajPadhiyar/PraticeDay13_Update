@@ -1,0 +1,50 @@
+﻿@model List<EMP>
+
+<div class="container">
+    <div class="card shadow col-md-6 mt-4 p-4 mx-auto myCard">
+        <h2 class="text-primary text-center text-decoration-underline">Employee List</h2>
+        
+        <div class="d-flex justify-content-around mt-3">
+            <h5>Total Employees : @Model.Count</h5>
+            <h5>Total Value : <span class="text-success">₹ @ViewBag.TotalValue.ToString("N2")</span></h5>
+        </div>
+
+        <form asp-action="ShowData" method="get">
+            <div class="d-flex mt-2 mt-3 gap-2">
+
+                <input type="text" name="searchText"
+                       class="form-control myInput" placeholder="Search Products..." />
+                <button type="submit" class="btn btn-primary">Search</button>
+
+            </div>
+        </form>
+
+        <table class="table table-bordered table-hover table-striped mt-3">
+            <thead class="table-dark">
+                <tr class="text-center">
+                    <th>Id</th>
+                    <th>Employee Name</th>
+                    <th>Department</th>
+                    <th>Salary</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var item in Model)
+                {
+                    <tr class="text-center">
+                        <td class="align-content-center">@item.Id</td>
+                        <td class="align-content-center">@item.Name</td>
+                        <td class="align-content-center">@item.Department</td>
+                        <td class="text-end align-content-center">₹ @item.Salary.ToString("N2")</td>
+                        <td>
+                            <a asp-action="UpdateData" asp-route-id="@item.Id"
+                               class="btn btn-warning
+                            align-content-center">Update</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
